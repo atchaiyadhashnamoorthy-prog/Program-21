@@ -1,0 +1,35 @@
+class Solution:
+    def getPairs(self, arr):
+        # Step 1: Sort the array to use two-pointer logic
+        # Sorting takes O(n log n)
+        arr.sort()
+        
+        n = len(arr)
+        left = 0
+        right = n - 1
+        result = []
+        
+        while left < right:
+            current_sum = arr[left] + arr[right]
+            
+            if current_sum == 0:
+                # Found a pair
+                result.append([arr[left], arr[right]])
+                
+                # Move pointers and skip duplicates to ensure unique pairs
+                left_val = arr[left]
+                right_val = arr[right]
+                
+                while left < right and arr[left] == left_val:
+                    left += 1
+                while left < right and arr[right] == right_val:
+                    right -= 1
+                    
+            elif current_sum < 0:
+                # Sum is too small, move left pointer to a larger value
+                left += 1
+            else:
+                # Sum is too large, move right pointer to a smaller value
+                right -= 1
+                
+        return result
